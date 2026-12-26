@@ -54,8 +54,33 @@
 
     </main>
 
+    <!-- Sección secreta al final de la carta -->
+    <section class="seccion-secreta">
+        <div class="candado-caja" id="candado-caja">
+            <p class="titulo-secreto">Un último detalle...</p>
+            <p class="subtitulo-secreto">Si recuerdas nuestra fecha especial, escríbela aquí.</p>
+
+            <input type="text" id="input-fecha-secreta" placeholder="DD/MM/AAAA" maxlength="10" autocomplete="off">
+            <button id="btn-desbloquear">Desbloquear</button>
+            <p id="error-secreto" class="mensaje-error"></p>
+        </div>
+
+        <!-- Esto está oculto hasta que acierte la fecha -->
+        <div id="mensaje-secreto" class="mensaje-secreto oculto">
+            <h3>Sabía que lo recordarías</h3>
+            <img src="fotos/foto2.jpg" alt="Recuerdo secreto" class="foto-secreta">
+            <p>
+                Si todavía recuerdas esta fecha, quizá también recuerdes aquella promesa que nos hicimos: que, sin importar lo que pasara, llegaríamos a ser grandes profesionales y cumpliríamos nuestros sueños. Espero que algún día podamos mirar atrás y sentirnos orgullosos de todo lo que logramos. Y hay algo más que quiero que sepas: si alguna vez la vida te pone personas que te hagan sentir insuficiente, que te lastimen o te hagan pensar que no vales lo suficiente, recuerda que siempre habrá alguien que creerá en ti y deseará verte bien. Quizá ya no esté tan cerca como antes, pero, incluso desde un pequeño rincón y a la distancia, seguiré deseándote lo mejor y apoyándote en silencio. Porque hay promesas y cariños que, aunque cambien las circunstancias, nunca dejan de ser sinceros.
+            </p>
+
+            <p>
+                Te guardo en un pedacito de mí corazon
+            </p>
+        </div>
+    </section>
+
     <footer>
-        <p>Te deseo lo mejor siempre ❤️</p>
+        <p>Con cariño, Mauricio🎄</p>
     </footer>
 
     <script>
@@ -68,6 +93,40 @@
             musica.play();                  // 1. Empieza a sonar la canción
             portada.classList.add('oculta'); // 2. Desvanece la portada suavemente
             document.body.classList.add('abierta'); // ¡Activa las animaciones!
+        });
+
+        // --- Lógica de la sección secreta ---
+        const inputFechaSecreta = document.getElementById('input-fecha-secreta');
+        const btnDesbloquear = document.getElementById('btn-desbloquear');
+        const errorSecreto = document.getElementById('error-secreto');
+        const candadoCaja = document.getElementById('candado-caja');
+        const mensajeSecreto = document.getElementById('mensaje-secreto');
+
+        // 👇 Cambia esto por tu fecha real
+        const fechaSecreta = "06/09/2023";
+
+        function verificarSecreto() {
+            const usuario = inputFechaSecreta.value.replace(/\D/g, '');
+            const correcta = fechaSecreta.replace(/\D/g, '');
+
+            if (usuario === correcta) {
+                errorSecreto.textContent = "";
+                candadoCaja.classList.add('oculto');     // Esconde el cuadrito de la fecha
+                mensajeSecreto.classList.remove('oculto'); // Muestra tu mensajito extra
+            } else {
+                errorSecreto.textContent = "Hmm, esa no es... pero igual gracias por almenos intentarlo.";
+                inputFechaSecreta.classList.remove('error-shake');
+                void inputFechaSecreta.offsetWidth;
+                inputFechaSecreta.classList.add('error-shake');
+            }
+        }
+
+        btnDesbloquear.addEventListener('click', verificarSecreto);
+
+        inputFechaSecreta.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                verificarSecreto();
+            }
         });
     </script>
 </body>
