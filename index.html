@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+<!-- Pantalla de portada -->
+    <div id="portada" class="portada">
+        <div class="portada-contenido">
+            <h1>Para ti</h1>
+            <p>Tengo algo que decirte antes de cerrar esta etapa.</p>
+            <button id="btn-abrir">Abrir carta</button>
+        </div>
+    </div>
+
+    <!-- Tu música (sin barra visible, en bucle) -->
+    <audio id="musica" loop>
+        <source src="musica/cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <header>
+        <h1>Gracias por todo</h1>
+        <p>Un cierre con cariño y un nuevo comienzo</p>
+    </header>
+
+    <main>
+        <section class="carta">
+            <p>A veces me pongo a recordar todo lo que vivimos y no puedo evitar sentir cariño por aquella chica que conocí y que, en su momento, significó tanto para mí. Siempre voy a recordar lo fuerte que eras, lo trabajadora, lo amable y ese corazón tan grande que tenías para querer bonito. Quizá fuimos dos personas que todavía no sabían muy bien cómo llevar una relación, nos faltó comunicación, madurez y muchas veces no supimos entendernos. Al final, las cosas no salieron como esperábamos y nuestros caminos terminaron separándose, pero eso no cambia lo bonito que fue coincidir contigo. Y aunque hoy ya no hablemos, ni formemos parte de la vida del otro como antes, quiero que sepas que todavía guardo un cariño enorme por ti. Me atrevo a decir que, de alguna manera, todavía te amo, aunque ya no lo demuestre, aunque ahora ese cariño tenga que quedarse en silencio y a la distancia.</p>
+            <p>Pero... creo que también llega un momento en el que uno tiene que aprender a soltar, y siento que ese momento ha llegado para mí. No quiero seguir persiguiéndote, buscar motivos para acercarme o terminar siendo una molestia en tu vida. Quiero dejarte libre, permitirte seguir tu camino y, aunque me cueste, aprender a hacer lo mismo con el mío. Solo quiero pedirte que te cuides mucho, que nunca permitas que nadie apague esa luz tan bonita que tienes y que siempre conserves ese corazón tan noble. El mundo puede ser un lugar complicado y no todas las personas tienen buenas intenciones, por eso deseo que, si algún día vuelves a enamorarte, encuentres a alguien que sepa valorarte, cuidarte y quererte tan bonito como mereces. Alguien con quien puedas volver a ser feliz, reír y vivir momentos tan bonitos como aquellos que alguna vez compartimos.</p>
+        </section>
+
+        <section class="recuerdo">
+            <div class="foto-con-flor">
+                <span class="flor">🌸</span>
+                <br>
+                <br>
+                <img src="fotos/foto1.jpg" alt="Recuerdo 1">
+            </div>
+
+            <div class="texto-recuerdo">
+                <h3>Ese día tan bonito</h3>
+                <p>Aún recuerdo aquella noche del 6 de septiembre, cuando todo comenzó. Pasamos de ser dos amigos a convertirnos en algo más, y no sabes lo felices que fueron mis días a tu lado. A veces me da un poquito de nostalgia pensar en cómo empezó todo, especialmente recordar que nuestro primer beso fue por culpa de un bache JAJAJA, quién diría que algo tan inesperado terminaría convirtiéndose en uno de mis recuerdos favoritos. Son esas pequeñas cosas las que, por más que pase el tiempo, uno guarda con muchísimo cariño. Y si pudiera volver a aquella noche, no cambiaría nada, porque, aunque nuestra historia no tuvo el final que imaginábamos, me regaló momentos que siempre voy a agradecer.</p>
+            </div>
+        </section>
+
+        <section class="carta">
+            <p>Por último, quiero desearte un feliz Año Nuevo. Espero que esta nueva etapa de tu vida llegue cargada de nuevas experiencias, oportunidades, aprendizajes y muchas sorpresas bonitas. Que cumplas tus metas, que nunca te falten motivos para sonreír y que la vida te regale muchísimas razones para ser feliz. No sé qué nos depare el futuro ni si nuestros caminos volverán a cruzarse, pero si algo tengo claro es que me alegra haber coincidido contigo y haber podido compartir una parte de mi vida a tu lado. Gracias por los momentos, por las risas y por todo lo bonito que, incluso sin darte cuenta, dejaste en mí. Cuídate mucho, de corazón te deseo lo mejor, incluso si esta vez me toca desearlo desde lejos.</p>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>Te deseo lo mejor siempre ❤️</p>
+    </footer>
+
+    <script>
+        const btnAbrir = document.getElementById('btn-abrir');
+        const portada = document.getElementById('portada');
+        const musica = document.getElementById('musica');
+
+        btnAbrir.addEventListener('click', () => {
+            musica.volume = 0.3;             // volumen de la música al 30%
+            musica.play();                  // 1. Empieza a sonar la canción
+            portada.classList.add('oculta'); // 2. Desvanece la portada suavemente
+            document.body.classList.add('abierta'); // ¡Activa las animaciones!
+        });
+    </script>
+</body>
+</html>

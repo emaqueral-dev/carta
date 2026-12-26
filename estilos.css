@@ -1,0 +1,161 @@
+body {
+    background-color: #f9f7f2;
+    color: #333333;
+    font-family: Georgia, serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    line-height: 1.7;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.carta {
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.recuerdo {
+    display: flex;           /* Pone la foto y el texto lado a lado */
+    align-items: center;     /* Los centra verticalmente entre sí */
+    gap: 24px;               /* Espacio entre la foto y el texto */
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.recuerdo img {
+    width: 240px;            /* Ancho fijo para que no se haga gigante */
+    height: auto;            /* Respeta la forma original de la foto sin recortarla */
+    border-radius: 10px;
+}
+
+.texto-recuerdo {
+    flex: 1;                 /* Usa el espacio sobrante a la derecha */
+}
+
+/* Para que en celular se pongan uno arriba del otro y no se aprieten */
+@media (max-width: 600px) {
+    .recuerdo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .recuerdo img {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+footer {
+    text-align: center;
+    color: #666666;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+.foto-con-flor {
+    position: relative;      /* Sirve de referencia para que la flor no se escape de la foto */
+    display: inline-block;   /* Se ajusta al tamaño exacto de la foto */
+}
+
+.flor {
+    position: absolute;      /* Permite mover la flor libremente encima de la foto */
+    top: 25px;              /* La sube un poquito fuera del borde superior */
+    left: -25px;             /* La mueve un poquito fuera del borde izquierdo */
+    font-size: 60px;         /* Tamaño del emoji de la flor */
+    transform: rotate(-15deg); /* La inclina ligeramente para que se vea natural */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2)); /* Sombra suave */
+}
+
+/* Portada que cubre toda la pantalla al inicio */
+.portada {
+    position: fixed;         /* Se queda fija encima de toda la página */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f9f7f2;
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;     /* Centra verticalmente */
+    text-align: center;
+    z-index: 100;            /* Asegura que esté por encima de todo */
+    transition: opacity 0.8s ease; /* Desvanecimiento suave al abrir */
+}
+
+.portada-contenido h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.portada-contenido p {
+    color: #666666;
+    margin-bottom: 25px;
+    padding: 0 20px;
+}
+
+#btn-abrir {
+    background-color: #333333;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+#btn-abrir:hover {
+    background-color: #555555;
+    transform: scale(1.05);  /* Crece un poquito al pasar el mouse */
+}
+
+/* Clase que usaremos con JavaScript para desvanecer la portada */
+.portada.oculta {
+    opacity: 0;
+    pointer-events: none;    /* Permite hacer clic en la carta de atrás */
+}
+
+/* Animación para que los elementos aparezcan subiendo suavemente */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px); /* Empieza 25px más abajo */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);    /* Termina en su lugar exacto */
+    }
+}
+
+/* Al inicio (mientras la portada tapa todo), la carta y las fotos están invisibles */
+header, .carta, .recuerdo, footer {
+    opacity: 0;
+}
+
+/* Cuando se añade la clase "abierta" al body, todo se anima en orden */
+body.abierta header {
+    animation: aparecer 0.8s ease forwards;
+}
+
+body.abierta .carta {
+    animation: aparecer 0.8s ease 0.3s forwards; /* Espera 0.3s */
+}
+
+body.abierta .recuerdo {
+    animation: aparecer 0.8s ease 0.6s forwards; /* Espera 0.6s */
+}
+
+body.abierta footer {
+    animation: aparecer 0.8s ease 0.9s forwards; /* Espera 0.9s */
+}
