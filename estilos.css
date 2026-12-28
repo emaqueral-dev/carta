@@ -264,3 +264,21 @@ body.abierta footer {
     border-radius: 12px;   /* Esquinas redondeadas */
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); /* Sombra suave */
 }
+
+.btn-otra-fecha {
+    margin-top: 22px;
+    padding: 9px 20px;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    color: #555555;
+    background-color: transparent;
+    border: 1px solid #d4cfc5;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-otra-fecha:hover {
+    background-color: #f3f0ea;
+    color: #333333;
+}
